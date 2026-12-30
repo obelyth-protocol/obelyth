@@ -91,7 +91,7 @@ class FineTuneJob:
         deadline = time.time() + timeout
         while time.time() < deadline:
             updated = client.get_job(self.job_id)
-            if updated and updated.status in ('done', 'failed'):
+            if updated and updated.status in ('done', 'failed', 'faulted', 'disputed'):
                 return updated
             time.sleep(5)
         raise ObelythTimeoutError(f"Job {self.job_id} timed out after {timeout}s")
